@@ -38,7 +38,30 @@ def add_task(path: str, name: str, time: str, id: int) -> None:
     print(id)
 
 def list_tasks(path: str) -> None:
-    pass
+    try:
+        with open(path, "r") as f:
+            data = json.load(f)
+        
+        indent = '\t'
+
+        for task in data:
+            old_indent = indent
+            
+            if len(old_indent) > len(indent):
+                indent = old_indent
+
+            for _ in range(len(task["name"]) // 4):
+                indent += '\t'
+
+        for task in data:
+            id = task["id"]
+            name = task["name"]
+            time_created = task["time-created"]
+
+            print(f"ID: {id}\t| Name: {name}{indent if indent != '' else '\t'}| Time created: {time_created}")
+
+    except FileNotFoundError:
+        raise FileNotFoundError("Add a task first")
 
 def remove_task(path: str, id: int) -> None:
     if os.path.exists(path):
@@ -75,6 +98,8 @@ if __name__ == '__main__':
     sub_parser = sub_parsers.add_parser("remove", help="remove a task")
     sub_parser.add_argument("-i", "--id", type=int, help="id of the task")
 
+    sub_parser = sub_parsers.add_parser("list", help="list tasks")
+
     args = parser.parse_args()
 
     match(args.command):
@@ -86,6 +111,9 @@ if __name__ == '__main__':
             time = datetime.now().strftime("%d-%m-%Y %H:%M")
 
             add_task(path, args.name, time, id)
+
+        case 'list':
+            list_tasks(path)
 
         case 'remove':
             if args.id == None:
