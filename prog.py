@@ -10,13 +10,13 @@ def get_id(path: str) -> int:
 
         last_item = data[-1]
         return last_item["id"] + 1
-    
+
     except FileNotFoundError:
         return 1
-    
+
     except IndexError:
         return 1
-    
+
 
 def add_task(path: str, name: str, time: str, id: int) -> None:
     if os.path.exists(path):
@@ -35,18 +35,19 @@ def add_task(path: str, name: str, time: str, id: int) -> None:
         with open(path, "w") as f:
             json.dump(data, f, indent=4)
 
-    print(id)
+    print(f"Task created (ID: {id})")
+
 
 def list_tasks(path: str) -> None:
     try:
         with open(path, "r") as f:
             data = json.load(f)
-        
+
         indent = '\t'
 
         for task in data:
             old_indent = indent
-            
+
             if len(old_indent) > len(indent):
                 indent = old_indent
 
@@ -63,11 +64,12 @@ def list_tasks(path: str) -> None:
     except FileNotFoundError:
         raise FileNotFoundError("Add a task first")
 
+
 def remove_task(path: str, id: int) -> None:
     if os.path.exists(path):
         with open(path, "r") as f:
             data = json.load(f)
-        
+
         task_deleted = False
         i = 0
         for task in data:
@@ -75,15 +77,18 @@ def remove_task(path: str, id: int) -> None:
                 del data[i]
                 task_deleted = True
             i += 1
-        
+
         with open(path, "w") as f:
             json.dump(data, f, indent=4)
-        
+
         if not task_deleted:
             raise ValueError("Task doesn't exist")
-    
+        
+        print("Task deleted")
+
     else:
         raise FileNotFoundError("Create a task first")
+
 
 if __name__ == '__main__':
     path = 'tasks.json'
@@ -106,7 +111,7 @@ if __name__ == '__main__':
         case 'add':
             if args.name == None:
                 raise ValueError("Argument 'name' was not given")
-            
+
             id = get_id(path)
             time = datetime.now().strftime("%d-%m-%Y %H:%M")
 
@@ -118,7 +123,7 @@ if __name__ == '__main__':
         case 'remove':
             if args.id == None:
                 raise ValueError("Argument 'id' was not given")
-            
+
             remove_task(path, args.id)
 
         case _:
