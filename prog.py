@@ -39,30 +39,21 @@ def add_task(path: str, name: str, time: str, id: int) -> None:
 
 
 def list_tasks(path: str) -> None:
-    try:
-        with open(path, "r") as f:
-            data = json.load(f)
+    with open(path, "r") as f:
+        data = json.load(f)
 
-        indent = '\t'
+    # Print header row
+    print(f"{'ID':<5} | {'Name':<20} | {'Time Created':<20}")
 
-        for task in data:
-            old_indent = indent
+    # Print separator
+    print("-" * 50)
 
-            if len(old_indent) > len(indent):
-                indent = old_indent
+    for task in data:
+        id = task["id"]
+        name = task["name"]
+        time_created = task["time-created"]
 
-            for _ in range(len(task["name"]) // 4):
-                indent += '\t'
-
-        for task in data:
-            id = task["id"]
-            name = task["name"]
-            time_created = task["time-created"]
-
-            print(f"ID: {id}\t| Name: {name}{indent if indent != '' else '\t'}| Time created: {time_created}")
-
-    except FileNotFoundError:
-        raise FileNotFoundError("Add a task first")
+        print(f"{id:<5} | {name:<20} | {time_created:<20}")
 
 
 def remove_task(path: str, id: int) -> None:
