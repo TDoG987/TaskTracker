@@ -89,10 +89,10 @@ if __name__ == '__main__':
     sub_parsers.required = True
 
     sub_parser = sub_parsers.add_parser("add", help="add a task")
-    sub_parser.add_argument("-n", "--name", help="name of the task")
+    sub_parser.add_argument("name", help="name of the task")
 
     sub_parser = sub_parsers.add_parser("remove", help="remove a task")
-    sub_parser.add_argument("-i", "--id", type=int, help="id of the task")
+    sub_parser.add_argument("id", type=int, help="id of the task")
 
     sub_parser = sub_parsers.add_parser("list", help="list tasks")
 
